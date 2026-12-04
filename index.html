@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnkazGöz · Proje Raporu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // Sayfa yüklenmeden önce temayı uygulayarak ekran parlamasını (FOUC) önler
+  (function() {
+    const saved = localStorage.getItem('enkazgoz-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = saved || (prefersDark ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<style>
+:root {
+  color-scheme: light dark;
+  --navy: #131B2B;
+  --steel: #2F4A63;
+  --sea: #5B91A3;
+  --mint: #CFEAE0;
+  --bg: light-dark(#f4f9f7, #0f1624);
+  --ink: light-dark(#131B2B, #edf6f2);
+  --soft: light-dark(#2F4A63, #a9c4cc);
+  --panel: light-dark(#ffffff, #18233a);
+  --line: light-dark(#d3e6df, #2a3e55);
+  --acc: light-dark(#2F4A63, #CFEAE0);
+  --tint: light-dark(#e3f1ec, #151f33);
+  --dark-band: light-dark(#131B2B, #0a0f18);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f9f7;
+  --ink: #131B2B;
+  --soft: #2F4A63;
+  --panel: #ffffff;
+  --line: #d3e6df;
+  --acc: #2F4A63;
+  --tint: #e3f1ec;
+  --dark-band: #131B2B;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1624;
+  --ink: #edf6f2;
+  --soft: #a9c4cc;
+  --panel: #18233a;
+  --line: #2a3e55;
+  --acc: #CFEAE0;
+  --tint: #151f33;
+  --dark-band: #0a0f18;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 74px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16.5px/1.65 Inter, system-ui, sans-serif;
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+img { display: block; max-width: 100%; }
+a { color: var(--acc); }
+h1, h2, h3, h4 {
+  font-family: "Barlow Condensed", Inter, sans-serif;
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
+  margin: 0 0 .45em;
+}
+h2 { font-size: clamp(32px, 4.6vw, 52px); }
+h3 { font-size: clamp(22px, 2.5vw, 26px); }
+h4 { font-size: 20px; font-weight: 600; }
+p { margin: 0 0 1em; max-width: 68ch; }
+
+.band { padding: clamp(48px, 7vw, 110px) max(5vw, 16px); }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.kick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--soft);
+  margin-bottom: 14px;
+}
+.kick::before { content: ""; width: 28px; height: 2px; background: var(--sea); flex-shrink: 0; }
+.lead { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.55; max-width: 60ch; }
+
+.dark { background: var(--dark-band); color: #e8f2ef; }
+.dark .kick { color: var(--mint); }
+.dark p { color: #c3d6dc; }
+.dark h2, .dark h3, .dark h4 { color: #fff; }
+
+.tint { background: var(--tint); }
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+}
+.cols.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cols.rev { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.sticky { position: sticky; top: 96px; }
+.note { font-size: 13px; color: var(--soft); margin-top: 10px; }
+.dark .note { color: #9db6bf; }
+
+/* Navigation & Theme Toggle */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--navy) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  border-bottom: 1px solid #ffffff16;
+}
+nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px max(5vw, 16px);
+}
+.logo {
+  font: 700 24px "Barlow Condensed", sans-serif;
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.logo svg { width: 22px; height: 22px; }
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.links {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.links::-webkit-scrollbar { display: none; }
+.links a {
+  flex: none;
+  color: #c9d9df;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 10px 10px;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s;
+}
+.links a:hover, .links a:focus-visible { background: #ffffff14; color: #fff; outline: none; }
+.links a.on { color: var(--mint); box-shadow: inset 0 -2px var(--sea); }
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #ffffff14;
+  border: 1px solid #ffffff24;
+  color: var(--mint);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: 500 13px Inter, sans-serif;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.1s;
+}
+.theme-btn:hover { background: #ffffff24; }
+.theme-btn:active { transform: scale(0.96); }
+.theme-btn svg { width: 17px; height: 17px; }
+:root[data-theme="dark"] .icon-moon,
+:root[data-theme="light"] .icon-sun { display: none; }
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: min(92vh, 820px);
+  display: grid;
+  align-items: end;
+  background: var(--navy);
+  color: #fff;
+  overflow: hidden;
+}
+.hero > img, .hero .fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .fallback { background: radial-gradient(60% 50% at 70% 30%, #2F4A63, #131B2B); }
+.hero .shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(19, 27, 43, .92) 0%, rgba(19, 27, 43, .55) 48%, rgba(19, 27, 43, .1) 100%),
+              linear-gradient(0deg, rgba(19, 27, 43, .95), transparent 45%);
+}
+.hud { position: absolute; inset: clamp(16px, 3vw, 40px); pointer-events: none; }
+.hud i { position: absolute; width: 38px; height: 38px; border: 2px solid var(--mint); opacity: .75; }
+.hud i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.hud i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.hud i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.hud i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 120px;
+  background: linear-gradient(180deg, transparent, rgba(207, 234, 224, .18) 70%, rgba(207, 234, 224, .55) 98%, transparent);
+  mix-blend-mode: screen;
+}
+.hudtext {
+  position: absolute;
+  right: 58px;
+  top: 6px;
+  font-size: 13px;
+  color: var(--mint);
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.hudtext b { font-weight: 600; color: #fff; font-variant-numeric: tabular-nums; }
+.target {
+  position: absolute;
+  right: 22%;
+  top: 44%;
+  width: 84px;
+  height: 84px;
+  border: 2px solid var(--mint);
+  border-radius: 4px;
+}
+.target span {
+  position: absolute;
+  left: -2px;
+  top: -26px;
+  white-space: nowrap;
+  font-size: 12px;
+  background: var(--mint);
+  color: var(--navy);
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.hero .wrap { position: relative; z-index: 2; width: 100%; padding: 110px max(5vw, 16px) clamp(40px, 6vw, 80px); }
+.hero h1 { font-size: clamp(40px, 7vw, 88px); max-width: 13ch; margin-bottom: .3em; }
+.hero h1 em { font-style: normal; color: var(--mint); }
+.hero .lead { color: #d7e6e3; }
+.heronums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  gap: clamp(20px, 4vw, 56px);
+  margin-top: 34px;
+  justify-content: start;
+}
+.heronums b {
+  display: block;
+  font: 700 clamp(32px, 4vw, 46px)/1 "Barlow Condensed", sans-serif;
+  color: var(--mint);
+  white-space: nowrap;
+}
+.heronums span { font-size: 14px; color: #c3d6dc; display: block; margin-top: 4px; max-width: 20ch; }
+
+/* Numbers & Fact Grid */
+.big {
+  font: 700 clamp(38px, 5.5vw, 68px)/1 "Barlow Condensed", sans-serif;
+  color: var(--acc);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.dark .big { color: var(--mint); }
+.factgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  margin-top: 36px;
+}
+.fact { padding: 22px 22px 6px 0; border-right: 1px solid var(--line); }
+.fact:last-child { border-right: 0; }
+.fact + .fact { padding-left: 22px; }
+.fact p { font-size: 15px; color: var(--soft); margin-top: 8px; }
+.factgrid .big { font-size: clamp(30px, 3.4vw, 50px); }
+
+/* Dots */
+.dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px; max-width: 360px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: var(--line); transition: background .4s, transform .4s; }
+.dots i.f { background: var(--sea); transform: scale(1.08); }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--soft); margin-top: 14px; }
+.legend span { display: flex; align-items: center; gap: 7px; }
+.legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+
+/* Horizontal Bars */
+.hbar { margin: 0 0 18px; }
+.hbar .t { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; margin-bottom: 6px; }
+.hbar .t b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hbar .tr { height: 16px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.hbar .fl { height: 100%; width: 0; background: var(--steel); border-radius: 3px; transition: width 1.4s cubic-bezier(.2, .7, .2, 1); }
+.dark .hbar .tr { background: #ffffff14; }
+.dark .hbar .fl { background: var(--sea); }
+.hbar.hi .fl { background: var(--sea); }
+.dark .hbar.hi .fl { background: var(--mint); }
+
+/* Timeline */
+.tl { position: relative; margin: 30px 0 8px; }
+.tl .track { display: grid; grid-template-columns: 48fr 24fr 24fr; height: 58px; border-radius: 8px; overflow: hidden; }
+.tl .track div { padding: 8px 12px; font-size: 14px; font-weight: 600; display: flex; align-items: center; }
+.tl .s1 { background: var(--mint); color: var(--navy); }
+.tl .s2 { background: var(--sea); color: #fff; }
+.tl .s3 { background: var(--steel); color: #dfeee9; }
+.tl .ticks { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 13px; color: var(--soft); margin-top: 8px; }
+.tl .ticks span:last-child { text-align: right; }
+.tl .ticks span:nth-child(2), .tl .ticks span:nth-child(3) { text-align: center; }
+.tl .mk { position: absolute; top: -10px; bottom: 22px; left: 0; width: 2px; background: #fff; }
+.tl .mk b {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  background: var(--mint);
+  color: var(--navy);
+  padding: 1px 8px;
+  border-radius: 3px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chips span { font-size: 14px; border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; background: var(--panel); }
+.dark .chips span { background: #ffffff0d; border-color: #ffffff26; }
+
+/* Challenge List */
+.chal { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.chal li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+.chal svg { width: 40px; height: 40px; color: var(--sea); }
+.chal h4 { margin: 0 0 4px; }
+.chal p { margin: 0; font-size: 15.5px; color: var(--soft); }
+.dark .chal p { color: #b9cfd5; }
+.dark .chal li { border-color: #ffffff22; }
+
+/* Media */
+.media { position: relative; border-radius: 10px; overflow: hidden; background: linear-gradient(135deg, var(--steel), var(--navy)); }
+.media img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+img.x { opacity: 0; }
+.media figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 16px 12px;
+  font-size: 13px;
+  color: #e3efec;
+  background: linear-gradient(0deg, rgba(19, 27, 43, .85), transparent);
+}
+figure { margin: 0; }
+
+/* Pixel Canvases */
+.pix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.pix figure { background: var(--navy); border-radius: 10px; padding: 12px; border: 1px solid var(--line); }
+.pix canvas { width: 100%; aspect-ratio: 4/3; display: block; border-radius: 4px; image-rendering: pixelated; }
+.pix figcaption { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; color: #cfe0dd; font-size: 14px; padding-top: 10px; }
+.pix figcaption b { color: var(--mint); }
+
+/* Table */
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 12px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 13px; color: var(--soft); font-weight: 600; white-space: nowrap; }
+td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mb { display: flex; align-items: center; gap: 10px; min-width: 150px; }
+.mb i { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; position: relative; }
+.mb i::after { content: ""; position: absolute; inset: 0; width: var(--w); background: var(--sea); border-radius: 4px; }
+.mb b { font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 14px; }
+
+/* Story */
+.story { border-left: 3px solid var(--sea); padding: 6px 0 6px 22px; margin: 28px 0; }
+.story p { font-size: 18px; line-height: 1.55; margin: 0; }
+.story span { display: block; font-size: 13px; color: var(--soft); margin-top: 10px; }
+
+/* Filter Animation */
+.filt { background: #131B2B; border-radius: 12px; border: 1px solid #ffffff1a; overflow: hidden; }
+.filt svg { display: block; width: 100%; height: auto; }
+.filt .bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 16px 18px 18px; border-top: 1px solid #ffffff14; }
+.filt .bars div { font-size: 14px; color: #cfe0dd; }
+.filt .bars .tr { height: 8px; background: #ffffff14; border-radius: 4px; margin-top: 8px; overflow: hidden; }
+.filt .bars .fl { height: 100%; background: var(--mint); border-radius: 4px; width: 50%; }
+.filt .bars .fl.b { background: var(--sea); }
+.filt .bars b { color: #fff; font-variant-numeric: tabular-nums; }
+
+/* Innovations */
+.inno { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid #ffffff26; margin-top: 40px; }
+.inno div { padding: 26px 26px 22px 0; border-bottom: 1px solid #ffffff26; }
+.inno div:nth-child(odd) { border-right: 1px solid #ffffff26; }
+.inno div:nth-child(even) { padding-left: 26px; }
+.inno h3 { font-size: 24px; }
+.inno p { font-size: 15.5px; margin: 0; }
+
+/* Formula & Rank */
+.formula {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.2fr);
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 30px;
+}
+.formula .op { align-self: center; font: 600 32px "Barlow Condensed", sans-serif; color: var(--sea); }
+.fx { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.fx svg { width: 34px; height: 34px; color: var(--sea); margin-bottom: 8px; }
+.fx h4 { margin: 0 0 4px; }
+.fx p { font-size: 14px; margin: 0; color: var(--soft); }
+.fx.out { background: var(--steel); border-color: var(--steel); color: #fff; }
+.fx.out p { color: #d6e7e2; }
+.fx.out svg { color: var(--mint); }
+
+.rank { margin-top: 26px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.rank div {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1.4fr) minmax(0, 2fr) 56px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+}
+.rank div:last-child { border-bottom: 0; }
+.rank .no { font: 700 22px "Barlow Condensed", sans-serif; color: var(--sea); }
+.rank .tr { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.rank .fl { height: 100%; background: var(--steel); border-radius: 4px; }
+:root[data-theme="dark"] .rank .fl { background: var(--sea); }
+.rank b { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Pipeline */
+.pipe { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin-top: 36px; }
+.node { position: relative; padding: 0 14px 0 0; }
+.node .ic {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  border: 1.5px solid var(--sea);
+  display: grid;
+  place-items: center;
+  background: #ffffff08;
+  position: relative;
+  z-index: 1;
+}
+.node .ic svg { width: 34px; height: 34px; color: var(--mint); }
+.node h4 { margin: 16px 0 6px; color: #fff; }
+.node p { font-size: 14px; margin: 0; color: #b9cfd5; }
+.node .wire {
+  position: absolute;
+  left: 72px;
+  right: 8px;
+  top: 31px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sea), #5B91A355);
+  overflow: hidden;
+}
+.node .wire::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -12px;
+  width: 12px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--mint);
+  box-shadow: 0 0 12px var(--mint);
+  animation: pkt 2.2s linear infinite;
+}
+.node:nth-child(2) .wire::after { animation-delay: .45s; }
+.node:nth-child(3) .wire::after { animation-delay: .9s; }
+.node:nth-child(4) .wire::after { animation-delay: 1.35s; }
+@keyframes pkt { to { left: 100%; } }
+
+.offline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--mint);
+  border: 1px solid #CFEAE055;
+  border-radius: 99px;
+  padding: 6px 14px;
+  margin-top: 30px;
+}
+.offline i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* Datasets & Metrics */
+.ds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.ds div { padding: 22px 20px 18px 0; border-right: 1px solid var(--line); }
+.ds div + div { padding-left: 20px; }
+.ds div:last-child { border-right: 0; }
+.ds .big { font-size: 44px; }
+.ds h4 { margin: 10px 0 6px; }
+.ds p { font-size: 14.5px; color: var(--soft); margin: 0; }
+
+.met { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+.met div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.met h4 { margin: 0 0 6px; }
+.met p { font-size: 14px; color: var(--soft); margin: 0; }
+.met code { display: block; font-size: 13.5px; margin-top: 10px; color: var(--acc); font-family: inherit; font-weight: 600; }
+
+.alt svg { width: 100%; height: auto; display: block; }
+.risk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+.risk div { border-top: 2px solid var(--sea); padding-top: 14px; }
+.risk p { font-size: 15px; color: var(--soft); margin: 0; }
+
+/* Gantt & Parts */
+.gantt { display: grid; grid-template-columns: minmax(150px, 1.5fr) repeat(5, minmax(44px, 1fr)); gap: 7px; align-items: center; font-size: 14.5px; min-width: 500px; }
+.gantt .h { font-size: 13px; color: var(--soft); font-weight: 600; text-align: center; }
+.gantt .c { height: 24px; border-radius: 4px; background: var(--line); }
+.gantt .c.on { background: var(--steel); }
+.gantt .c.on.s { background: var(--sea); }
+
+.parts { list-style: none; margin: 0; padding: 0; }
+.parts li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.parts li span { color: var(--soft); }
+
+/* Conclusion & Footer */
+.concl { font: 600 clamp(24px, 3vw, 34px)/1.3 "Barlow Condensed", sans-serif; max-width: 32ch; color: #fff; margin: 0 0 24px; }
+ol.refs { padding-left: 20px; font-size: 14.5px; columns: 2; column-gap: 40px; }
+ol.refs li { margin-bottom: 8px; break-inside: avoid; overflow-wrap: anywhere; }
+footer { background: var(--dark-band); color: #a9c4cc; font-size: 14px; border-top: 1px solid #ffffff14; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 32px; justify-content: space-between; }
+
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+.rv.in { opacity: 1; transform: none; }
+
+/* Responsive Breakpoints */
+@media (max-width: 1000px) {
+  .pipe { grid-template-columns: 1fr; gap: 22px; }
+  .node { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 0; }
+  .node h4 { margin-top: 4px; }
+  .node .wire { display: none; }
+  .formula { grid-template-columns: 1fr; }
+  .formula .op { text-align: center; line-height: .6; padding: 4px 0; }
+}
+
+@media (max-width: 900px) {
+  .cols, .cols.even, .cols.rev { grid-template-columns: 1fr; }
+  .sticky { position: static; }
+  .factgrid, .ds, .met { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(2), .ds div:nth-child(2) { border-right: 0; }
+  .fact:nth-child(3), .ds div:nth-child(3) { padding-left: 0; }
+  .inno { grid-template-columns: 1fr; }
+  .inno div:nth-child(odd) { border-right: 0; }
+  .inno div:nth-child(even) { padding-left: 0; }
+  .risk { grid-template-columns: 1fr; }
+  ol.refs { columns: 1; }
+}
+
+@media (max-width: 720px) {
+  nav .wrap { flex-wrap: wrap; }
+  .nav-controls { width: 100%; justify-content: space-between; order: 3; border-top: 1px solid #ffffff14; padding-top: 6px; }
+  .theme-btn { position: absolute; right: max(5vw, 16px); top: 10px; }
+  .theme-label { display: none; }
+}
+
+@media (max-width: 600px) {
+  .heronums { grid-template-columns: 1fr; gap: 18px; }
+  .pix { grid-template-columns: 1fr; }
+  .factgrid, .ds, .met { grid-template-columns: 1fr; }
+  .fact, .ds div { border-right: 0 !important; padding-left: 0 !important; }
+  .rank div { grid-template-columns: 30px minmax(0, 1fr) 48px; }
+  .rank .tr { display: none; }
+  .target, .hudtext { display: none; }
+  .parts li { grid-template-columns: 1fr; gap: 2px; }
+  table { font-size: 13px; }
+  .filt .bars { grid-template-columns: 1fr; gap: 12px; }
+  .tl .track div { font-size: 12px; padding: 6px 8px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scanline { animation: scan 5.5s cubic-bezier(.45, 0, .55, 1) infinite; }
+  @keyframes scan { from { transform: translateY(-120px); } to { transform: translateY(calc(min(92vh, 820px))); } }
+  .target { animation: lock 5.5s ease-in-out infinite; }
+  @keyframes lock { 0%, 35% { opacity: 0; transform: scale(1.6); } 48%, 90% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+  .hero > img { animation: drift 26s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: scale(1.08) translate(-1.5%, -1%); } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; }
+  .node .wire::after, .offline i { animation: none; }
+  .scanline, .target { display: none; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#CFEAE0" stroke-width="2">
+        <circle cx="12" cy="12" r="3.2" fill="#5B91A3" stroke="none"/>
+        <circle cx="12" cy="12" r="8"/>
+        <path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>
+      </svg>
+      EnkazGöz
+    </a>
+    <div class="nav-controls">
+      <div class="links" id="links">
+        <a href="#sorun">Sorun</a>
+        <a href="#zaman">72 saat</a>
+        <a href="#literatur">Literatür</a>
+        <a href="#ozgun">Özgün yön</a>
+        <a href="#mimari">Mimari</a>
+        <a href="#yontem">Yöntem</a>
+        <a href="#riskler">Riskler</a>
+        <a href="#plan">Plan</a>
+        <a href="#kaynak">Kaynaklar</a>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Temayı değiştir" title="Açık / Koyu Mod">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </svg>
+      <span class="theme-label" id="themeText">Tema</span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="fallback"></div>
+  <img src="img/g1.png" alt="Depremden hasar görmüş bir mahallenin üzerinde şafakta uçan termal kameralı dron">
+  <div class="shade"></div>
+  <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i>
+    <div class="scanline"></div>
+    <div class="hudtext"><span>İrtifa <b id="alt">35</b> m</span><span>Mod <b>RGB + termal</b></span><span>Bağlantı <b>çevrimdışı</b></span><span>Kare <b id="frm">0001</b></span></div>
+    <div class="target"><span>Olası canlı · %87</span></div>
+  </div>
+  <div class="wrap">
+    <div class="kick" style="color:#CFEAE0">TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri · Proje raporu</div>
+    <h1>Enkazın altını <em>dakikalar içinde</em> görmek</h1>
+    <p class="lead">EnkazGöz; termal ve normal kamerayı aynı dronda birleştiren, yapay zekâyı internetsiz çalışan bir kenar bilgisayarında koşturan ve sonucu arama ekiplerine hazır bir öncelik listesi olarak veren bir arama kurtarma destek sistemidir.</p>
+    <div class="heronums">
+      <div><b data-count="72" data-suf=" saat">0</b><span>Kurtarmanın en kritik zaman penceresi</span></div>
+      <div><b data-count="39.63" data-dec="2" data-suf=" ms">0</b><span>Hedeflenen karar gecikmesi (Jetson Orin Nano)</span></div>
+      <div><b data-count="92.7" data-dec="1" data-pre="%">0</b><span>Literatürde hasar segmentasyonu mAP50 değeri</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="sorun">
+  <div class="wrap">
+    <div class="cols">
+      <div class="rv">
+        <div class="kick">Bölüm 1 · Giriş ve sorunun önemi</div>
+        <h2>Bazı Avrupa ülkelerinden büyük bir yıkım alanı</h2>
+      </div>
+      <div class="rv">
+        <p class="lead">6 Şubat 2023'te Kahramanmaraş merkezli Pazarcık (Mw 7,7) ve Elbistan (Mw 7,6) depremleri ve ardından Hatay merkezli Mw 6,4 kırılma, Türkiye'nin 11 ilinde yaklaşık 108 bin kilometrekarelik bir alanı yıktı.</p>
+        <p>Strateji ve Bütçe Başkanlığı'nın resmî değerlendirme raporuna göre bölgede yaşayan 14 milyonu aşkın kişi afetten doğrudan etkilendi; 50.000'i aşkın vatandaş hayatını kaybetti, 100.000'den fazla kişi yaralandı.</p>
+      </div>
+    </div>
+    <div class="factgrid rv">
+      <div class="fact"><div class="big" data-count="11" data-suf=" il">0</div><p>Depremden etkilenen il sayısı</p></div>
+      <div class="fact"><div class="big" data-count="108812" data-suf=" km²">0</div><p>Yıkımın yayıldığı toplam alan</p></div>
+      <div class="fact"><div class="big" data-count="50000" data-suf="+">0</div><p>Resmî verilere göre hayatını kaybeden vatandaş</p></div>
+      <div class="fact"><div class="big" data-count="100000" data-suf="+">0</div><p>Yaralı sayısı</p></div>
+    </div>
+
+    <div class="cols even" style="margin-top:clamp(48px,7vw,96px)">
+      <div class="rv">
+        <h3>Her 100 kişiden 16'sı afetin içindeydi</h3>
+        <p>Adrese Dayalı Nüfus Kayıt Sistemi verilerine göre 14.013.496 kişi, yani ülke nüfusunun %16,4'ü deprem bölgesinde yaşıyordu.</p>
+        <div class="dots" id="dots" role="img" aria-label="100 kişiden 16'sı deprem bölgesinde"></div>
+        <div class="legend"><span><i style="background:var(--sea)"></i>Deprem bölgesinde yaşayan</span><span><i style="background:var(--line)"></i>Ülkenin geri kalanı</span></div>
+      </div>
+      <div class="rv">
+        <h3>Hasar tespiti yapılan 1.712.182 bina</h3>
+        <p>6 Mart 2023 itibarıyla incelenen binaların %13,6'sı yıkık, acilen yıkılacak ya da ağır hasarlı çıktı.</p>
+        <div id="dmg">
+          <div class="hbar hi"><div class="t"><span>Ağır hasarlı, oturulamaz</span><b>179.786</b></div><div class="tr"><div class="fl" data-w="100"></div></div></div>
+          <div class="hbar"><div class="t"><span>Tamamen çöken</span><b>35.355</b></div><div class="tr"><div class="fl" data-w="19.67"></div></div></div>
+          <div class="hbar"><div class="t"><span>Acil yıkılacak</span><b>17.491</b></div><div class="tr"><div class="fl" data-w="9.73"></div></div></div>
+        </div>
+        <p class="note">Toplamda 518.009 bağımsız konut ünitesi yıkık ya da ağır hasarlı. Kaynak: T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="zaman">
+  <div class="wrap">
+    <div class="cols">
+      <div class="rv">
+        <div class="kick">Zamanla yarış</div>
+        <h2>Altın saatler: ilk 48–72 saat</h2>
+        <p>Afet yönetimi literatüründe enkaz altındakilerin hayatta kalma olasılığının en yüksek olduğu dönem ilk 48 ila 72 saattir. Bu pencere aşıldığında hipotermi, susuzluk ve ezilme sendromu nedeniyle canlı kurtarma oranları hızla düşer.</p>
+      </div>
+      <div class="rv">
+        <div class="tl" id="tl">
+          <div class="mk" id="mk"><b id="mkt">0. saat</b></div>
+          <div class="track"><div class="s1">Altın saatler</div><div class="s2">Kritik</div><div class="s3">Şans düşer</div></div>
+          <div class="ticks"><span>0 sa</span><span>48 sa</span><span>72 sa</span><span>96 sa</span></div>
+        </div>
+        <div class="chips"><span>Hipotermi</span><span>Dehidrasyon</span><span>Ezilme sendromu</span><span>Artçı sarsıntılar</span></div>
+      </div>
+    </div>
+
+    <div class="cols rev" style="margin-top:clamp(48px,7vw,96px);align-items:center">
+      <figure class="media rv"><img src="img/g2.png" alt="Turuncu üniformalı arama kurtarma ekibi enkazda sessizlik isteyerek dinliyor" loading="lazy"><figcaption>Geleneksel yöntemler: sessizlik anı, dinleme ve köpekle arama.</figcaption></figure>
+      <div class="rv">
+        <h3>Sahada ekipleri yavaşlatan dört engel</h3>
+        <p>Saha çalışanlarıyla yapılan nitel araştırmalar ve AFAD deneyim raporları aynı tabloyu çiziyor:</p>
+        <ul class="chal">
+          <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 30l10-10 6 6 12-14"/><path d="M27 8l8 8M35 8l-8 8"/></svg><div><h4>Ulaşım ve iletişim çöktü</h4><p>Kapanan yollar ve hasarlı baz istasyonları ekiplerin enkaza ulaşmasını ve kriz masasıyla veri paylaşmasını saatlerce geciktirdi.</p></div></li>
+          <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="12" r="5"/><path d="M5 34c0-7 4-12 9-12s9 5 9 12"/><path d="M28 14h8M28 20h8M28 26h5"/></svg><div><h4>İnsan gücü yetmedi</h4><p>Binlerce binanın aynı anda çöktüğü şehirlerde her enkaza dinleme ve köpekle eş zamanlı ulaşmak imkânsızlaştı.</p></div></li>
+          <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h6l4-10 6 20 5-14 3 4h8"/></svg><div><h4>Artçılar riski büyüttü</h4><p>Şiddetli artçı sarsıntılar yarı çökmüş binalara girmeyi hayati tehlikeye soktu.</p></div></li>
+          <li><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="14"/><path d="M20 11v10l6 4"/></svg><div><h4>Yorgunluk detayı kaçırttı</h4><p>Saatlerce elle tarama yapan ekiplerde fiziksel ve zihinsel yorgunluk kritik izlerin gözden kaçmasına yol açtı.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="literatur">
+  <div class="wrap">
+    <div class="cols">
+      <div class="sticky rv">
+        <div class="kick">Bölüm 2 · Literatür özeti</div>
+        <h2>İHA, termal görüntüleme ve yapay zekâ</h2>
+        <p>Baykar teknoloji raporlarına göre depremlerin hemen ardından Bayraktar TB2 ve Akıncı İHA'ları bölgede 2.400 saati aşkın görev uçuşu yaptı; kapalı yollar tespit edildi, yıkım haritaları çıkarıldı. IEEE Public Safety dergisindeki çalışmalar da İHA sürülerinin geniş alanları dakikalar içinde haritalayabildiğini gösteriyor.</p>
+        <div class="big" data-count="2400" data-suf="+ saat" style="margin-top:12px">0</div>
+        <p class="note" style="margin-top:6px">6 Şubat sonrası İHA görev uçuşu süresi</p>
+      </div>
+      <div>
+        <div class="rv">
+          <h3>Termal kamera duman, toz ve karanlıkta görür</h3>
+          <p>Normal (RGB) kameralar duman, beton tozu ve gecede işlevini yitirir. Uzun dalga kızılötesi bantta çalışan termal kameralar ise vücut ısısını görür. Araştırmalar MLX90640 ve FLIR ONE Gen 3 gibi düşük maliyetli sensörlerin 1,5–50 metre irtifadan insan ısı imzasını yakalayabildiğini doğruluyor. Aşağıda aynı sahnenin bu iki çözünürlükte nasıl göründüğü canlandırılmıştır.</p>
+          <div class="pix">
+            <figure><canvas id="px1" data-c="32" data-r="24" aria-label="32 x 24 termal piksel simülasyonu"></canvas><figcaption><span>MLX90640</span><b>32 × 24 = 768 piksel</b></figcaption></figure>
+            <figure><canvas id="px2" data-c="80" data-r="60" aria-label="80 x 60 termal piksel simülasyonu"></canvas><figcaption><span>FLIR ONE Gen 3</span><b>80 × 60 = 4.800 piksel</b></figcaption></figure>
+          </div>
+          <p class="note">Temsilî simülasyon: enkaz zemininde yatan bir insan ve sol üstte güneşte ısınmış bir taş. Çözünürlük 6,25 kat artınca silüet belirginleşiyor.</p>
+        </div>
+
+        <div class="rv" style="margin-top:48px">
+          <h3>Literatürde öne çıkan modeller</h3>
+          <p>Gerçek zamanlı çalışabilen YOLO ailesi arama kurtarma çalışmalarında en çok tercih edilen mimari. İHA termal video takibinde YOLOX ve kamera hareket telafisi birlikte %90,3 kesinlik ve %73,4 duyarlılık elde etmiş.</p>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Model</th><th>Platform</th><th>Veri</th><th>Hız</th><th>Başarım</th></tr></thead>
+              <tbody>
+                <tr><td><b>YOLOX + BT Tracker</b></td><td>RTX 2080 Ti</td><td>İHA termal video, 640×512</td><td class="n">29,3 FPS</td><td><div class="mb"><i style="--w:90.3%"></i><b>%90,3 kesinlik</b></div></td></tr>
+                <tr><td><b>YOLOv8-DRN</b></td><td>RTX 4090</td><td>1080p İHA hava görüntüsü</td><td class="n">27 FPS</td><td><div class="mb"><i style="--w:92.7%"></i><b>%92,7 mAP50</b></div></td></tr>
+                <tr><td><b>YOLOv8-seg (TensorRT)</b></td><td>Jetson Orin Nano</td><td>640×640 RGB / termal</td><td class="n">45–60 FPS</td><td><div class="mb"><i style="--w:92.7%"></i><b>%92,7 mAP50</b></div></td></tr>
+                <tr><td><b>TakuNet CNN</b></td><td>Jetson Orin Nano</td><td>Hava fotoğrafı sınıflandırma</td><td class="n">650+ FPS</td><td><div class="mb"><i style="--w:94.3%"></i><b>0,943 F1</b></div></td></tr>
+                <tr><td><b>YOLOv4-Tiny füzyon</b></td><td>Jetson Nano</td><td>RGB + termal füzyon</td><td class="n">15 FPS</td><td><div class="mb"><i style="--w:95.92%"></i><b>%95,92 mAP@0.5</b></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Başarım ölçütleri farklı olduğu için çubuklar doğrudan kıyas değil, her modelin kendi ölçütünü gösterir.</p>
+        </div>
+
+        <div class="rv" style="margin-top:48px">
+          <h3>Literatürün zayıf noktaları</h3>
+          <div class="story">
+            <p>Bir İHA'nın termal kamerası enkazda insan silüetine benzeyen bir ısı odağı gördü. Ekipler canlı bir bebek bulma umuduyla 4–5 saat kazı yaptı. Ulaşılan şey, gün boyu güneş emerek ısınmış sentetik elyaf bir oyuncak ayıydı.</p>
+            <span>PMC'de yayımlanan saha araştırmasından aktarılan 6 Şubat deneyimi</span>
+          </div>
+          <div class="risk" style="margin-top:0">
+            <div><h4>Yanlış alarm</h4><p>Güneşle ısınan cansız nesneler literatürdeki en kritik zafiyet.</p></div>
+            <div><h4>Operatör yorgunluğu</h4><p>Video akışını gözle izlemek dikkati bulanıklaştırıyor, canlı izleri kaçırtıyor.</p></div>
+            <div><h4>Örtünme ve irtifa</h4><p>İrtifa arttıkça ya da hedef enkaz arkasında kaldıkça klasik modellerin doğruluğu sert düşüyor.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="ozgun">
+  <div class="wrap">
+    <div class="cols">
+      <div class="rv">
+        <div class="kick">Bölüm 3 · Özgün yön</div>
+        <h2>Oyuncak ayıyı insandan ayırmak</h2>
+        <p>Tek kareye bakan model, sıcak olan her şeyi canlı sanar. EnkazGöz video akışındaki kareleri birlikte izler: nefes alan, mikro hareketler yapan bir beden zaman içinde tutarlı bir canlı izi bırakır; güneşte ısınmış bir nesne ise durağan kalır ve elenir.</p>
+        <p class="note">Sağdaki animasyon yöntemin mantığını gösteren temsilî bir canlandırmadır.</p>
+      </div>
+      <div class="rv">
+        <div class="filt">
+          <svg id="fsvg" viewBox="0 0 640 360" role="img" aria-label="Zamansal filtre animasyonu: canlı ısı izi korunuyor, cansız ısı kaynağı eleniyor">
+            <defs>
+              <radialGradient id="hg"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#CFEAE0"/><stop offset=".7" stop-color="#5B91A3" stop-opacity=".6"/><stop offset="1" stop-color="#5B91A3" stop-opacity="0"/></radialGradient>
+              <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff0d"/></pattern>
+            </defs>
+            <rect width="640" height="360" fill="#131B2B"/>
+            <g fill="#2F4A63" opacity=".9">
+              <polygon points="0,250 90,205 170,240 250,190 330,230 420,200 510,245 640,210 640,360 0,360"/>
+              <polygon points="60,180 150,150 175,200 80,215" fill="#24394f"/>
+              <polygon points="300,120 410,105 430,165 320,180" fill="#24394f"/>
+              <polygon points="470,150 590,140 600,190 480,200" fill="#24394f"/>
+              <polygon points="200,90 260,70 275,110 215,125" fill="#1d2d42"/>
+            </g>
+            <rect width="640" height="360" fill="url(#grid)"/>
+            <g id="pA"><circle id="pAc" cx="420" cy="250" r="46" fill="url(#hg)"/><ellipse cx="452" cy="232" rx="20" ry="16" fill="url(#hg)"/></g>
+            <circle id="pB" cx="175" cy="275" r="40" fill="url(#hg)" opacity=".9"/>
+            <g id="bA" fill="none" stroke="#CFEAE0" stroke-width="2"><rect x="362" y="196" width="122" height="104" rx="3"/></g>
+            <text id="tA" x="362" y="186" fill="#CFEAE0" font-size="14" font-family="Inter,sans-serif" font-weight="600">Olası canlı</text>
+            <g id="bB" fill="none" stroke="#5B91A3" stroke-width="2"><rect x="125" y="228" width="100" height="96" rx="3"/></g>
+            <text id="tB" x="125" y="218" fill="#5B91A3" font-size="14" font-family="Inter,sans-serif" font-weight="600">Isı kaynağı</text>
+            <line id="xB1" x1="125" y1="228" x2="225" y2="324" stroke="#5B91A3" stroke-width="2" opacity="0"/>
+            <line id="xB2" x1="225" y1="228" x2="125" y2="324" stroke="#5B91A3" stroke-width="2" opacity="0"/>
+            <text x="18" y="30" fill="#a9c4cc" font-size="13" font-family="Inter,sans-serif">Zamansal takip · <tspan id="fk" fill="#fff">kare 1 / 30</tspan></text>
+          </svg>
+          <div class="bars">
+            <div>Canlı izi güveni <b id="cA">%55</b><div class="tr"><div class="fl" id="fA"></div></div></div>
+            <div><span id="lB">Cansız ısı kaynağı</span> <b id="cB">%78</b><div class="tr"><div class="fl b" id="fB"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inno rv">
+      <div><h3>Çift kameralı hibrit algılama</h3><p>Çalışmalar ya yalnız insan tespitine ya da yalnız bina hasarına odaklanıyor. EnkazGöz eş zamanlı RGB ve termal akışı birleştirir; D'RespNeT yaklaşımıyla açık pencereleri, çökmüş kapı boşluklarını ve güvenli giriş koridorlarını da çokgen olarak işaretler.</p></div>
+      <div><h3>Akıllı triyaj haritası</h3><p>Ham görüntü yerine ekiplerin doğrudan kullanabileceği bir öncelik listesi üretir: ısı imzası güvenirliği, binanın hasar düzeyi ve erişim noktasının açıklığı birlikte hesaplanır.</p></div>
+      <div><h3>Zamansal tutarlılık filtresi</h3><p>Kareler arası takip ve hareket telafisi, durağan ve canlı dokuya uymayan sıcak nesneleri zaman içinde süzerek yanlış alarmları azaltır.</p></div>
+      <div><h3>İnternetsiz kenar bilişim</h3><p>Model dronun üzerindeki NVIDIA Jetson Orin Nano kartında çalışır. Baz istasyonları çökse bile analiz sahanın ortasında, sunucuya ihtiyaç duymadan yapılır.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="triyaj">
+  <div class="wrap">
+    <div class="cols">
+      <div class="rv">
+        <div class="kick">Öncelik hesabı</div>
+        <h2>Ekiplere "önce buraya" diyen formül</h2>
+        <p>Üç bilgiyi tek skora indiriyoruz. En yüksek skorlu nokta listenin başına çıkar ve koordinatı ekip tabletine düşer.</p>
+      </div>
+      <figure class="media rv"><img src="img/g5.png" alt="Koordinasyon çadırında tablet: EnkazGöz hasar haritası ve öncelik listesi" loading="lazy"><figcaption>Koordinasyon çadırı için tablet ekranı (temsilî).</figcaption></figure>
+    </div>
+    <div class="formula rv">
+      <div class="fx"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 4c4 5 7 9 7 14a7 7 0 01-14 0c0-5 3-9 7-14z"/></svg><h4>Isı imzası güvenirliği</h4><p>Zamansal takipten geçen canlı izinin güven yüzdesi</p></div>
+      <div class="op">+</div>
+      <div class="fx"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 30V12l8-6 8 6v18M21 30V18h8v12M3 30h28"/><path d="M10 16l4 5"/></svg><h4>Hasar seviyesi</h4><p>Hasarsız, hafif, ağır, yıkık: dört sınıf</p></div>
+      <div class="op">+</div>
+      <div class="fx"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="6" width="20" height="24"/><path d="M13 30V18h8v12"/></svg><h4>Erişim noktası açıklığı</h4><p>Pencere, kapı boşluğu ya da güvenli giriş koridoru</p></div>
+      <div class="op">=</div>
+      <div class="fx out"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9h18M8 17h14M8 25h10"/><circle cx="4" cy="9" r="1.5" fill="currentColor"/><circle cx="4" cy="17" r="1.5" fill="currentColor"/><circle cx="4" cy="25" r="1.5" fill="currentColor"/></svg><h4>Öncelik skoru</h4><p>Sıralı arama listesi ve harita</p></div>
+    </div>
+    <div class="rank rv" id="rank">
+      <div><span class="no">1</span><span>Blok C, 3. kat hizası</span><span class="tr"><span class="fl" style="display:block;width:0" data-w="91"></span></span><b>0,91</b></div>
+      <div><span class="no">2</span><span>Blok A, kuzey cephe</span><span class="tr"><span class="fl" style="display:block;width:0" data-w="76"></span></span><b>0,76</b></div>
+      <div><span class="no">3</span><span>Müstakil yapı, avlu tarafı</span><span class="tr"><span class="fl" style="display:block;width:0" data-w="58"></span></span><b>0,58</b></div>
+      <div><span class="no">4</span><span>Blok D, giriş boşluğu</span><span class="tr"><span class="fl" style="display:block;width:0" data-w="34"></span></span><b>0,34</b></div>
+    </div>
+    <p class="note">Örnek liste, sistemin çıktısının nasıl görüneceğini anlatmak için uydurulmuş temsilî verilerdir.</p>
+  </div>
+</section>
+
+<section class="band dark" id="mimari">
+  <div class="wrap">
+    <div class="rv">
+      <div class="kick">Bölüm 4 · Teknik mimari</div>
+      <h2>Kameradan ekip tabletine, internetsiz</h2>
+      <p class="lead">Görüntü dronun üstünde işlenir; dışarı yalnızca sonuç çıkar. Bu yüzden iletişim hatları çöktüğünde de sistem çalışmaya devam eder.</p>
+    </div>
+    <div class="pipe rv">
+      <div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="28" height="18" rx="3"/><circle cx="13" cy="18" r="5"/><circle cx="25" cy="18" r="3"/></svg></div><div class="wire"></div><div><h4>RGB + termal kamera</h4><p>Eş zamanlı iki akış, her kareye GPS konumu</p></div></div>
+      <div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="18" height="18" rx="2"/><path d="M13 8V3M21 8V3M13 31v-5M21 31v-5M8 13H3M8 21H3M31 13h-5M31 21h-5"/></svg></div><div class="wire"></div><div><h4>Jetson Orin Nano</h4><p>TensorRT FP16/INT8 ile derlenmiş modeller</p></div></div>
+      <div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="26" height="26" rx="2"/><path d="M4 22l8-8 6 6 4-4 8 8"/></svg></div><div class="wire"></div><div><h4>İki model birlikte</h4><p>YOLOv8-seg hasar ve erişim · YOLOX termal takip</p></div></div>
+      <div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h26l-10 11v9l-6 3V19z"/></svg></div><div class="wire"></div><div><h4>Zamansal filtre</h4><p>Durağan ısı kaynakları elenir</p></div></div>
+      <div class="node"><div class="ic"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="20" height="28" rx="3"/><path d="M12 10h10M12 16h10M12 22h6"/></svg></div><div><h4>Öncelik listesi</h4><p>Harita ve sıralı koordinatlar ekip tabletinde</p></div></div>
+    </div>
+    <div class="offline rv"><i></i>Merkez sunucu ve internet bağlantısı gerekmez</div>
+
+    <div class="cols even" style="margin-top:clamp(48px,7vw,90px);align-items:center">
+      <div class="rv">
+        <h3>Optimizasyonla 2,5 kat hızlanma</h3>
+        <p>PyTorch modelleri ONNX üzerinden NVIDIA TensorRT ile derlenince Jetson benchmark raporlarına göre karar gecikmesi 98,82 ms'den 39,63 ms'ye iniyor. Bu, saniyede 45–60 kare işlemek demek: dron uçarken hiçbir kare beklemede kalmıyor.</p>
+      </div>
+      <div class="lat rv" id="lat">
+        <div class="hbar"><div class="t"><span>Optimizasyon öncesi (PyTorch)</span><b>98,82 ms</b></div><div class="tr"><div class="fl" data-w="100"></div></div></div>
+        <div class="hbar hi"><div class="t"><span>TensorRT FP16 sonrası</span><b>39,63 ms</b></div><div class="tr"><div class="fl" data-w="40.1"></div></div></div>
+        <p class="note">Kısa çubuk daha iyi. Gecikme yaklaşık %60 azalıyor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="yontem">
+  <div class="wrap">
+    <div class="cols">
+      <div class="rv">
+        <div class="kick">Yöntem · Veri setleri</div>
+        <h2>Modeli eğitecek açık veri</h2>
+      </div>
+      <p class="lead rv">Eğitim ve doğrulamada literatürde kendini kanıtlamış açık kaynaklı veri kümeleri kullanılacak. Biri doğrudan 2023 Türkiye depreminin hava görüntülerinden üretilmiş.</p>
+    </div>
+    <div class="ds rv" style="margin-top:30px">
+      <div><div class="big" data-count="6288">0</div><h4>D'RespNeT</h4><p>Cranfield Üniversitesi; 2023 Türkiye depremi görüntüleri, 28 acil durum sınıfında çokgen etiket.</p></div>
+      <div><div class="big" data-count="4" data-suf=" sınıf">0</div><h4>xBD</h4><p>Afet öncesi ve sonrası eşleştirilmiş bina görüntüleri: hasarsız, hafif, ağır, yıkılmış.</p></div>
+      <div><div class="big">Termal</div><h4>DTV ve AOS</h4><p>Farklı arazi ve bitki örtüsünde dronla çekilmiş termal arama kurtarma videoları.</p></div>
+      <div><div class="big" data-count="10" data-suf=" seviye">0</div><h4>NOMAD</h4><p>Farklı irtifa ve örtünme düzeylerinde insan tespiti için 10 görünürlük kategorili güncel test seti.</p></div>
+    </div>
+
+    <div class="rv" style="margin-top:clamp(48px,7vw,90px)">
+      <h3>Başarıyı nasıl ölçeceğiz?</h3>
+      <div class="met">
+        <div><h4>Kesinlik</h4><p>Bulunan canlıların ne kadarı gerçekten canlı?</p><code>TP / (TP + FP)</code></div>
+        <div><h4>Duyarlılık</h4><p>Sahadaki canlıların yüzde kaçı yakalandı?</p><code>TP / (TP + FN)</code></div>
+        <div><h4>mAP@0.5 ve mAP@0.5:0.95</h4><p>Kutuların ve segmentasyon maskelerinin doğruluğu</p><code>Ortalama kesinlik</code></div>
+        <div><h4>FPS ve gecikme</h4><p>Sistemin gerçek zamanlı çalışıp çalışmadığı</p><code>kare/sn · ms</code></div>
+      </div>
+    </div>
+
+    <div class="cols" style="margin-top:clamp(48px,7vw,90px);align-items:center">
+      <div class="rv">
+        <h3>Saha testi: üç irtifa, değişen koşullar</h3>
+        <p>Dron 25, 50 ve 70 metrede; kış ve yaz sıcaklıklarında, dumanlı ve gölgeli alanlarda basamaklı (stair-stepping) rotalarla uçurulacak. Her irtifada aynı hedef için kesinlik ve duyarlılık karşılaştırılacak.</p>
+        <div class="chips"><span>Kış / yaz</span><span>Duman</span><span>Gölge</span><span>Basamaklı rota</span></div>
+      </div>
+      <div class="alt rv">
+        <svg viewBox="0 0 640 330" role="img" aria-label="25, 50 ve 70 metre irtifada uçan dronlar ve görüş alanları">
+          <defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B91A3" stop-opacity=".35"/><stop offset="1" stop-color="#5B91A3" stop-opacity=".05"/></linearGradient>
+          <g id="dr"><rect x="-16" y="-4" width="32" height="8" rx="3" fill="#2F4A63"/><path d="M-26 -8h16M10 -8h16" stroke="#2F4A63" stroke-width="3" stroke-linecap="round"/><circle r="3" cy="7" fill="#CFEAE0"/></g></defs>
+          <g fill="url(#cone)"><polygon points="110,236 70,292 150,292"/><polygon points="320,168 240,292 400,292"/><polygon points="530,96 410,292 650,292"/></g>
+          <path d="M0 292 H640" stroke="var(--soft)" stroke-width="1.5"/>
+          <g fill="var(--line)"><rect x="30" y="268" width="38" height="24"/><rect x="190" y="260" width="30" height="32"/><rect x="430" y="264" width="44" height="28"/><polygon points="300,292 330,270 360,292"/><polygon points="560,292 590,276 615,292"/></g>
+          <use href="#dr" x="110" y="232"/><use href="#dr" x="320" y="164"/><use href="#dr" x="530" y="92"/>
+          <path d="M40 60 h60 v24 h60 v24 h60 v24 h60" fill="none" stroke="var(--sea)" stroke-width="2" stroke-dasharray="5 5"/>
+          <text x="40" y="48" fill="var(--soft)" font-size="13" font-family="Inter,sans-serif">Basamaklı rota</text>
+          <g font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="24" fill="var(--ink)"><text x="146" y="238">25 m</text><text x="356" y="170">50 m</text><text x="566" y="98">70 m</text></g>
+          <g font-family="Inter,sans-serif" font-size="12.5" fill="var(--soft)"><text x="146" y="256">ayrıntı yüksek</text><text x="356" y="188">denge</text><text x="566" y="116">geniş alan</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="riskler">
+  <div class="wrap">
+    <div class="cols">
+      <div class="sticky rv">
+        <div class="kick">Bölüm 5 · Riskler, sınırlılıklar ve etik</div>
+        <h2>Termal kamera her zaman haklı değil</h2>
+        <p>Güneş altında kalan taşlar, çatı kaplamaları ve elyaf yalıtım malzemeleri insan ısı imzası yanılsaması yaratır. EnkazGöz yalnız anlık sıcaklığa değil, nesnenin zaman içindeki hareketine ve biçimine bakar. İleride solunum ve kalp atışını algılayan UWB radar eklenmesi planlanıyor.</p>
+      </div>
+      <div>
+        <div class="rv">
+          <h3>Mevsim farkı</h3>
+          <p>MDPI Drones çalışmalarına göre yüzeydeki termal karşıtlık kışın ortalama 2,1 °C, yazın 5,1 °C. Raporda yazın zemin sıcaklığı vücut sıcaklığına yaklaştığı için ayırt etmenin zorlaştığı, soğuk havada ise ısı tespitinin kolaylaştığı belirtiliyor.</p>
+          <div id="season">
+            <div class="hbar"><div class="t"><span>Kış · yüzey termal karşıtlığı</span><b>2,1 °C</b></div><div class="tr"><div class="fl" data-w="41.2"></div></div></div>
+            <div class="hbar hi"><div class="t"><span>Yaz · yüzey termal karşıtlığı</span><b>5,1 °C</b></div><div class="tr"><div class="fl" data-w="100"></div></div></div>
+          </div>
+        </div>
+        <div class="risk rv">
+          <div><h4>Aşırı gölge</h4><p>Yoğun bina gölgesinde (I &lt; 0,6) termal karşıtlık düşer; RGB kameranın desteği zorunlu olur.</p></div>
+          <div><h4>Beton tozu</h4><p>Toz lenste matlaşma yapar; IP67 korumalı kamera muhafazası kullanılmalı.</p></div>
+          <div><h4>Sinyal karıştırıcı</h4><p>Haberleşme koparsa kenar bilişim sayesinde dron görevini otonom tamamlayıp geri döner.</p></div>
+        </div>
+        <div class="rv" style="margin-top:40px;padding:24px;border-radius:10px;background:var(--panel);border:1px solid var(--line)">
+          <h3>Etik protokol</h3>
+          <p style="margin:0">Afet bölgesinde çekilen görüntüler özel mülkleri ve afetzedeleri rızasız gösterebilir. Bu yüzden tüm görüntülerdeki yüzler ve kişisel veriler dron üzerindeki işlemcide otomatik bulanıklaştırılacak; konum ve tespit verileri yalnızca AFAD gibi yetkili kriz masalarıyla güvenli bağlantı üzerinden paylaşılacak.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <div class="wrap">
+    <div class="cols rev" style="align-items:center">
+      <figure class="media rv"><img src="img/g4.png" alt="Okul laboratuvarında öğrenciler termal kameralı dron prototipi üzerinde çalışıyor" loading="lazy"><figcaption>Prototip okul laboratuvarında kurulacak.</figcaption></figure>
+      <div class="rv">
+        <div class="kick">Prototip</div>
+        <h2>Sistemin parçaları</h2>
+        <ul class="parts">
+          <li><b>Kenar bilgisayarı</b><span>NVIDIA Jetson Orin Nano (8 GB)</span></li>
+          <li><b>Termal kamera</b><span>MLX90640 ya da FLIR ONE Gen 3</span></li>
+          <li><b>Normal kamera</b><span>RGB kamera modülü, termal ile senkron</span></li>
+          <li><b>Koruma</b><span>IP67 korumalı kamera muhafazası</span></li>
+          <li><b>Yazılım</b><span>PyTorch → ONNX → TensorRT, YOLOv8-seg ve YOLOX</span></li>
+          <li><b>Ekip ekranı</b><span>Çevrimdışı çalışan tablet arayüzü</span></li>
+        </ul>
+        <p class="note">Uçuşlar öğretmen gözetiminde ve SHGM kurallarına uygun yapılacaktır; ilk denemeler okul bahçesinde enkaz maketi üzerinde yapılabilir.</p>
+      </div>
+    </div>
+
+    <div class="rv" style="margin-top:clamp(48px,7vw,90px)">
+      <h3>Beş aylık iş-zaman çizelgesi</h3>
+      <div class="scroll">
+        <div class="gantt" role="table" aria-label="İş-zaman çizelgesi">
+          <div class="h" style="text-align:left">İş paketi</div><div class="h">1. ay</div><div class="h">2. ay</div><div class="h">3. ay</div><div class="h">4. ay</div><div class="h">5. ay</div>
+          <div>Literatür taraması</div><div class="c on"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+          <div>Veri setleri ve etiketleme</div><div class="c on"></div><div class="c on"></div><div class="c"></div><div class="c"></div><div class="c"></div>
+          <div>Model eğitimi</div><div class="c"></div><div class="c on s"></div><div class="c on s"></div><div class="c"></div><div class="c"></div>
+          <div>Jetson optimizasyonu</div><div class="c"></div><div class="c"></div><div class="c on s"></div><div class="c on s"></div><div class="c"></div>
+          <div>Saha testleri (25/50/70 m)</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c on"></div><div class="c"></div>
+          <div>Analiz ve rapor</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c on"></div><div class="c on"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="sonuc">
+  <div class="wrap cols">
+    <div class="rv">
+      <div class="kick">Bölüm 6 · Sonuç</div>
+      <p class="concl">Amacımız kurtarmacının yerini almak değil; onun en değerli kaynağı olan zamanı, en umutlu enkaza yönlendirmek.</p>
+    </div>
+    <div class="rv">
+      <p>EnkazGöz; 6 Şubat'ın saha deneyimlerini ve akademik literatürün geldiği noktayı birleştiren, lise düzeyinde uygulanabilir ama bilimsel derinliği yüksek bir TÜBİTAK 2204-A projesidir. Termal ve optik sensör füzyonu, YOLOv8 ve YOLOX tabanlı derin öğrenme, D'RespNeT erişim noktası segmentasyonu ve Jetson Orin Nano kenar bilişimini bir araya getirir.</p>
+      <p>Termal yanılsamalar ve çevresel kısıtlar doğru mühendislikle kontrol altına alındığında, sistemin arama kurtarma ekiplerine zaman ve insan gücü kazandırarak afet yönetiminde hayat kurtarıcı bir katkı sunma potansiyeli vardır.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="kaynak">
+  <div class="wrap">
+    <div class="kick">Kaynakça</div>
+    <h2>Raporda başvurulan kaynaklar</h2>
+    <ol class="refs">
+      <li>T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı, 2023 Kahramanmaraş ve Hatay Depremleri resmî hasar ve değerlendirme raporu.</li>
+      <li>Adrese Dayalı Nüfus Kayıt Sistemi (ADNKS) verileri.</li>
+      <li>AFAD deneyim raporları; PMC'de yayımlanan saha çalışanları nitel araştırması.</li>
+      <li>Baykar teknoloji raporları: Bayraktar TB2 ve Akıncı deprem bölgesi görev uçuşları.</li>
+      <li>IEEE Public Safety dergisi: İHA sürüleriyle afet alanı haritalama çalışmaları.</li>
+      <li>arXiv ve MDPI Remote Sensing: düşük maliyetli termal sensörlerle insan ısı imzası tespiti; RGB–termal füzyon.</li>
+      <li>ResearchGate: İHA termal video takibi, YOLOX ve hareket telafisi.</li>
+      <li>Cranfield Üniversitesi: D'RespNeT veri seti ve YOLOv8-DRN.</li>
+      <li>xBD bina hasar veri seti; DTV ve AOS termal dron veri setleri; NOMAD benchmark.</li>
+      <li>Turing Pi ve NVIDIA Jetson benchmark raporları: TensorRT optimizasyonu.</li>
+      <li>MDPI Drones: mevsime göre yüzey termal karşıtlığı.</li>
+      <li>Gulf News / AFP (2023), Prof. Ilan Kelman: ilk 72 saatin önemi. <a href="https://gulfnews.com/world/mena/why-first-72-hours-are-crucial-for-turkey-syria-quake-rescues-1.1675864021699">gulfnews.com</a></li>
+    </ol>
+    <p class="note">Kaynak listesi NotebookLM Deep Research raporundan derlenmiştir. Başvurudan önce her kaynağın aslı açılıp künyesi (yazar, yıl, bağlantı) eklenmelidir.</p>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <div><b style="color:#fff">EnkazGöz</b> · TÜBİTAK 2204-A proje önerisi · Proje ekibi: ________ · Danışman öğretmen: ________</div>
+    <div>Görseller GPT Image 2.6 Sunburst (Higgsfield) ile üretilmiştir ve temsilîdir. İnfografik ve animasyonlar bu sayfa için çizilmiştir.</div>
+  </div>
+</footer>
+
+<script>
+{
+/* Tema Değiştirici (Açık / Koyu Mod) */
+const themeBtn = document.getElementById('themeToggle');
+const themeText = document.getElementById('themeText');
+function updateThemeUI(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  themeText.textContent = theme === 'dark' ? 'Açık Mod' : 'Koyu Mod';
+  themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Açık moda geç' : 'Koyu moda geç');
+}
+updateThemeUI(document.documentElement.getAttribute('data-theme') || 'light');
+
+themeBtn.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('enkazgoz-theme', next);
+  updateThemeUI(next);
+});
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+  if (!localStorage.getItem('enkazgoz-theme')) {
+    updateThemeUI(e.matches ? 'dark' : 'light');
+  }
+});
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* broken images fall back to the gradient panel */
+for (const im of document.querySelectorAll('img')) {
+  const bad = () => im.classList.add('x');
+  im.addEventListener('error', bad);
+  if (im.complete && im.naturalWidth === 0) bad();
+}
+
+/* number formatting */
+const fmt = (v, d) => v.toLocaleString('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d });
+function runCount(el) {
+  const to = parseFloat(el.dataset.count), d = +(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+  if (RM) { el.textContent = pre + fmt(to, d) + suf; return; }
+  const t0 = performance.now(), dur = 1600;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = pre + fmt(to * e, d) + suf;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* population dots */
+const dots = document.getElementById('dots');
+dots.innerHTML = Array.from({ length: 100 }, () => '<i></i>').join('');
+function fillDots() {
+  const ds = [...dots.children];
+  ds.forEach((d, i) => { if (i < 16) setTimeout(() => d.classList.add('f'), RM ? 0 : i * 70); });
+}
+function fillBars(root) {
+  root.querySelectorAll('[data-w]').forEach((f, i) => setTimeout(() => { f.style.width = f.dataset.w + '%'; }, RM ? 0 : i * 180));
+}
+
+/* 72h timeline marker */
+const mk = document.getElementById('mk'), mkt = document.getElementById('mkt');
+function runTimeline() {
+  const t0 = performance.now(), dur = 6000;
+  const step = now => {
+    const p = RM ? 0.75 : ((now - t0) % (dur + 1500)) / dur, q = Math.min(1, p);
+    mk.style.left = (q * 100) + '%';
+    mkt.textContent = Math.round(q * 96) + '. saat';
+    if (!RM) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* reveal + triggers */
+const once = new WeakSet();
+const io = new IntersectionObserver(es => {
+  for (const e of es) {
+    if (!e.isIntersecting) continue;
+    const el = e.target;
+    el.classList.add('in');
+    if (once.has(el)) continue;
+    once.add(el);
+    el.querySelectorAll('[data-count]').forEach(runCount);
+    if (el.matches('[data-count]')) runCount(el);
+    if (el.querySelector('#dots')) fillDots();
+    ['#dmg', '#lat', '#season', '#rank'].forEach(s => {
+      const r = el.matches(s) ? el : el.querySelector(s);
+      if (r) fillBars(r);
+    });
+    if (el.querySelector('#tl')) runTimeline();
+  }
+}, { threshold: .2 });
+document.querySelectorAll('.rv,.heronums,#rank').forEach(el => io.observe(el));
+
+/* nav highlight */
+const links = [...document.querySelectorAll('#links a')];
+const secIO = new IntersectionObserver(es => {
+  for (const e of es) {
+    if (e.isIntersecting) {
+      links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }
+  }
+}, { rootMargin: '-45% 0px -50% 0px' });
+links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) secIO.observe(s); });
+
+/* hero HUD counters */
+const altEl = document.getElementById('alt'), frm = document.getElementById('frm');
+let fr = 1;
+if (!RM) setInterval(() => {
+  fr = (fr + 7) % 10000;
+  frm.textContent = String(fr).padStart(4, '0');
+  altEl.textContent = (35 + Math.round(Math.sin(fr / 90) * 2));
+}, 120);
+
+/* thermal pixel canvases */
+const ramp = [[19, 27, 43], [47, 74, 99], [91, 145, 163], [207, 234, 224], [255, 255, 255]];
+function col(v) {
+  v = Math.max(0, Math.min(1, v)) * (ramp.length - 1);
+  const i = Math.min(ramp.length - 2, Math.floor(v)), f = v - i, a = ramp[i], b = ramp[i + 1];
+  return `rgb(${a.map((x, k) => Math.round(x + (b[k] - x) * f)).join(',')})`;
+}
+function heat(x, y, t) {
+  const g = (cx, cy, s, a) => a * Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * s * s));
+  let v = .16 + .05 * Math.sin(x * 23 + y * 17) + .04 * Math.sin(x * 51 - y * 37);
+  const br = 1 + .04 * Math.sin(t * 1.6);
+  for (let k = 0; k < 6; k++) { const u = k / 5; v += g(.36 + u * .24, .66 - u * .22, .055 * br, .62); }
+  v += g(.66, .38, .05, .75);
+  v += g(.2, .24, .07, .34);
+  v += g(.82, .78, .09, .12);
+  return v;
+}
+const cvs = [document.getElementById('px1'), document.getElementById('px2')];
+function drawPix(c, t) {
+  const W = c.clientWidth, H = c.clientHeight;
+  if (!W) return;
+  const dpr = devicePixelRatio || 1;
+  if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+  const ctx = c.getContext('2d'), C = +c.dataset.c, R = +c.dataset.r, cw = c.width / C, ch = c.height / R;
+  for (let j = 0; j < R; j++) {
+    for (let i = 0; i < C; i++) {
+      ctx.fillStyle = col(heat((i + .5) / C, (j + .5) / R, t));
+      ctx.fillRect(Math.floor(i * cw), Math.floor(j * ch), Math.ceil(cw), Math.ceil(ch));
+    }
+  }
+}
+let pixVisible = false;
+const pixIO = new IntersectionObserver(es => { pixVisible = es.some(e => e.isIntersecting); });
+cvs.forEach(c => pixIO.observe(c));
+const pixRO = new ResizeObserver(() => cvs.forEach(c => drawPix(c, 0)));
+cvs.forEach(c => pixRO.observe(c));
+let lastPix = 0;
+
+/* temporal filter animation */
+const $ = id => document.getElementById(id);
+const pA = $('pA'), pB = $('pB'), bB = $('bB'), tB = $('tB'), tA = $('tA'), xB1 = $('xB1'), xB2 = $('xB2'), fk = $('fk'), cA = $('cA'), cB = $('cB'), fA = $('fA'), fB = $('fB'), lB = $('lB');
+const P = 9000;
+function filt(now) {
+  const p = RM ? 0.95 : (now % P) / P;
+  const f = Math.min(30, 1 + Math.floor(p * 30));
+  const br = 1 + .07 * Math.sin(now / 380);
+  const jx = Math.sin(now / 530) * 2.2, jy = Math.cos(now / 610) * 1.6;
+  pA.setAttribute('transform', `translate(${jx} ${jy}) translate(420 250) scale(${br}) translate(-420 -250)`);
+  const a = .55 + .36 * Math.min(1, p * 1.6);
+  const b = p < .25 ? .78 : Math.max(.12, .78 - (p - .25) * 1.4);
+  const out = p > .62;
+  cA.textContent = '%' + Math.round(a * 100);
+  fA.style.width = (a * 100) + '%';
+  cB.textContent = '%' + Math.round(b * 100);
+  fB.style.width = (b * 100) + '%';
+  tA.textContent = 'Olası canlı · %' + Math.round(a * 100);
+  tB.textContent = out ? 'Cansız · elendi' : 'Isı kaynağı · %' + Math.round(b * 100);
+  lB.textContent = out ? 'Elendi: durağan nesne' : 'Cansız ısı kaynağı';
+  bB.setAttribute('stroke-dasharray', out ? '6 6' : '0');
+  pB.setAttribute('opacity', out ? .35 : .9);
+  xB1.setAttribute('opacity', out ? .9 : 0);
+  xB2.setAttribute('opacity', out ? .9 : 0);
+  fk.textContent = 'kare ' + f + ' / 30';
+}
+function loop(now) {
+  filt(now);
+  if (pixVisible && now - lastPix > 90) {
+    cvs.forEach(c => drawPix(c, now / 1000));
+    lastPix = now;
+  }
+  if (!RM) requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
